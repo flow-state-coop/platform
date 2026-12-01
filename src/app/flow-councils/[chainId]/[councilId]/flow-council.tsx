@@ -30,7 +30,6 @@ import useAnimateVoteBubble from "../../hooks/animateVoteBubble";
 import { networks } from "@/lib/networks";
 import {
   CELO_CHAIN_ID,
-  GOODBUILDERS_S4_COUNCIL_ADDRESS,
   GOODBUILDERS_S5_COUNCIL_ADDRESS,
 } from "@/app/flow-councils/lib/constants";
 import { shuffle, getPlaceholderImageSrc, generateColor } from "@/lib/utils";
@@ -98,10 +97,6 @@ export default function FlowCouncil({
   const isGoodBuildersS5 =
     chainId === CELO_CHAIN_ID &&
     normalizedCouncilId === GOODBUILDERS_S5_COUNCIL_ADDRESS;
-  const isGoodBuildersSuperAppSeason =
-    isGoodBuildersS5 ||
-    (chainId === CELO_CHAIN_ID &&
-      normalizedCouncilId === GOODBUILDERS_S4_COUNCIL_ADDRESS);
   const isTabRowCompact = isGoodBuildersS5 && isMobile;
   const tabItemClassName = isTabRowCompact ? "flex-fill" : "";
   const tabLinkClassName = `py-3 rounded-4 fw-bold text-center border border-2 border-primary ${isTabRowCompact ? "px-2 fs-6" : "fs-lg"}`;
@@ -344,13 +339,10 @@ export default function FlowCouncil({
             councilId={councilId}
             distributionTokenInfo={token}
             distributionPool={distributionPool}
-            showDistributionPoolFunding={
-              isGoodBuildersSuperAppSeason
-                ? undefined
-                : () =>
-                    address
-                      ? setShowDistributionPoolFunding(true)
-                      : openConnectModal?.()
+            showDistributionPoolFunding={() =>
+              address
+                ? setShowDistributionPoolFunding(true)
+                : openConnectModal?.()
             }
           />
         )}
