@@ -30,6 +30,7 @@ import useAnimateVoteBubble from "../../hooks/animateVoteBubble";
 import { networks } from "@/lib/networks";
 import {
   CELO_CHAIN_ID,
+  GOODBUILDERS_S4_COUNCIL_ADDRESS,
   GOODBUILDERS_S5_COUNCIL_ADDRESS,
 } from "@/app/flow-councils/lib/constants";
 import { shuffle, getPlaceholderImageSrc, generateColor } from "@/lib/utils";
@@ -94,6 +95,9 @@ export default function FlowCouncil({
     <GranteeCardSkeleton key={i} />
   ));
   const normalizedCouncilId = councilId.toLowerCase();
+  const isGoodBuildersS4 =
+    chainId === CELO_CHAIN_ID &&
+    normalizedCouncilId === GOODBUILDERS_S4_COUNCIL_ADDRESS;
   const isGoodBuildersS5 =
     chainId === CELO_CHAIN_ID &&
     normalizedCouncilId === GOODBUILDERS_S5_COUNCIL_ADDRESS;
@@ -339,10 +343,13 @@ export default function FlowCouncil({
             councilId={councilId}
             distributionTokenInfo={token}
             distributionPool={distributionPool}
-            showDistributionPoolFunding={() =>
-              address
-                ? setShowDistributionPoolFunding(true)
-                : openConnectModal?.()
+            showDistributionPoolFunding={
+              isGoodBuildersS4
+                ? undefined
+                : () =>
+                    address
+                      ? setShowDistributionPoolFunding(true)
+                      : openConnectModal?.()
             }
           />
         )}
