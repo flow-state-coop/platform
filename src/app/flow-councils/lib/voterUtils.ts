@@ -93,6 +93,27 @@ export function passesPctFilter(
 }
 
 /**
+ * Votes assigned to a group: the summed on-chain voting power of its indexed
+ * members. A metrics group falls back to its stored defaultVotingPower only
+ * until the subgraph indexes the bot, because jobs that rebalance the bot's
+ * power on-chain never update the stored value.
+ */
+export function groupAssignedVotes(
+  eligibilityMethod: string,
+  defaultVotingPower: number,
+  memberVoters: { votingPower: string }[],
+): number {
+  if (eligibilityMethod === "metrics" && memberVoters.length === 0) {
+    return defaultVotingPower;
+  }
+
+  return memberVoters.reduce(
+    (sum, voter) => sum + Number(voter.votingPower),
+    0,
+  );
+}
+
+/**
  * A group's share (%) of total outstanding council votes.
  * Returns 0 when the council has no outstanding votes (divide-by-zero guard).
  */

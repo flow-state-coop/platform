@@ -27,6 +27,7 @@ import { fetchVoterGroups } from "@/app/flow-councils/lib/fetchVoterGroups";
 import { useGrantBotVoterManager } from "@/app/flow-councils/hooks/useGrantBotVoterManager";
 import {
   computeCastVotes,
+  groupAssignedVotes,
   shareOfVotes,
   validateVotePowerInput,
 } from "@/app/flow-councils/lib/voterUtils";
@@ -368,17 +369,11 @@ export default function GroupDetail(props: GroupDetailProps) {
       .map((member) => votersByAccount.get(member.toLowerCase()))
       .filter((voter): voter is SubgraphVoter => !!voter);
 
-    // A metrics group's assignment is the bot's on-chain voting power, which is
-    // written on-chain (addVoter/editVoter) and mirrored to defaultVotingPower.
-    // Read it from there rather than the subgraph so the number is correct
-    // immediately, before the subgraph has indexed the new voter.
-    const assigned =
-      group.eligibilityMethod === "metrics"
-        ? group.defaultVotingPower
-        : memberVoters.reduce(
-            (sum, voter) => sum + Number(voter.votingPower),
-            0,
-          );
+    const assigned = groupAssignedVotes(
+      group.eligibilityMethod,
+      group.defaultVotingPower,
+      memberVoters,
+    );
     const used = memberVoters.reduce(
       (sum, voter) => sum + computeCastVotes(voter),
       0,

@@ -6,6 +6,7 @@ import {
   pctCast,
   passesPctFilter,
   shareOfVotes,
+  groupAssignedVotes,
   totalPages,
   isVoterAddress,
 } from "./voterUtils";
@@ -290,5 +291,27 @@ describe("isVoterAddress", () => {
     expect(isVoterAddress("vitalik.eth")).toBe(false);
     expect(isVoterAddress("0x123")).toBe(false);
     expect(isVoterAddress("")).toBe(false);
+  });
+});
+
+describe("groupAssignedVotes", () => {
+  const voters = [{ votingPower: "8676" }, { votingPower: "8676" }];
+
+  it("sums members' on-chain voting power", () => {
+    expect(groupAssignedVotes("manual", 10, voters)).toBe(17352);
+  });
+
+  it("uses the bot's on-chain power for a metrics group once indexed", () => {
+    expect(groupAssignedVotes("metrics", 500, [{ votingPower: "43380" }])).toBe(
+      43380,
+    );
+  });
+
+  it("falls back to defaultVotingPower for a metrics group before indexing", () => {
+    expect(groupAssignedVotes("metrics", 500, [])).toBe(500);
+  });
+
+  it("returns 0 for a non-metrics group with no indexed members", () => {
+    expect(groupAssignedVotes("gooddollar", 10, [])).toBe(0);
   });
 });
