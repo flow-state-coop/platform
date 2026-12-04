@@ -22,9 +22,8 @@ import { TransactionCall } from "@/types/transactionCall";
 
 const baseNetwork = networks.find((network) => network.id === base.id)!;
 
-// streaming-1.1.0 board, migrated from 0x29f4…ce75 (streaming-1.0.0)
 export const FLOW_STATE_MARKEE_ADDRESS =
-  "0xfce318cd002aa75e513c2a3e4cb429693386a2dd" as const;
+  "0x4866d164a1cb3826bc8ddecf17f39eb280b6463f" as const;
 export const FLOW_STATE_MARKEE_URL = `https://markee.xyz/markee/${FLOW_STATE_MARKEE_ADDRESS}`;
 export const MARKEE_NETWORK_URL = "https://markee.xyz";
 export const MARKEE_WATERMARK_URL =
