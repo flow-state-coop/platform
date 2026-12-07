@@ -4,6 +4,7 @@ import { Network } from "@/types/network";
 
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 const SPLITTER_FACTORY_NOT_DEPLOYED = "0x";
+const FLOW_STATE_SAFE = "0x0d9d26375b882e0ddb38a781a40e80945e3d0b9b";
 
 const GRAPH_API_KEY = process.env.NEXT_PUBLIC_GRAPH_API_KEY ?? "";
 
@@ -83,6 +84,7 @@ const networks: Network[] = [
     gdaForwarder: "0x6DA13Bde224A05a288748d857b9e7DDEffd1dE08",
     cfaForwarder: "0xcfA132E353cB4E398080B9700609bb008eceB125",
     superAppSplitterFactory: "0x80F471302dc0e3D7ADc09C3808b9CB2b7C76232b",
+    splitterFeeAdmin: FLOW_STATE_SAFE,
     tokens: [
       {
         symbol: "ETHx",
@@ -138,6 +140,7 @@ const networks: Network[] = [
     gdaForwarder: "0x6DA13Bde224A05a288748d857b9e7DDEffd1dE08",
     cfaForwarder: "0xcfA132E353cB4E398080B9700609bb008eceB125",
     superAppSplitterFactory: "0x80F471302dc0e3D7ADc09C3808b9CB2b7C76232b",
+    splitterFeeAdmin: FLOW_STATE_SAFE,
     tokens: [
       {
         symbol: "ETHx",
@@ -178,6 +181,7 @@ const networks: Network[] = [
     gdaForwarder: "0x6DA13Bde224A05a288748d857b9e7DDEffd1dE08",
     cfaForwarder: "0xcfA132E353cB4E398080B9700609bb008eceB125",
     superAppSplitterFactory: "0x80F471302dc0e3D7ADc09C3808b9CB2b7C76232b",
+    splitterFeeAdmin: FLOW_STATE_SAFE,
     tokens: [
       {
         symbol: "G$",
@@ -220,6 +224,7 @@ const networks: Network[] = [
     gdaForwarder: "0x6DA13Bde224A05a288748d857b9e7DDEffd1dE08",
     cfaForwarder: "0xcfA132E353cB4E398080B9700609bb008eceB125",
     superAppSplitterFactory: "0x80F471302dc0e3D7ADc09C3808b9CB2b7C76232b",
+    splitterFeeAdmin: FLOW_STATE_SAFE,
     tokens: [
       {
         symbol: "ETHx",

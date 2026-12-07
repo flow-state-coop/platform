@@ -276,7 +276,7 @@ export default function Launch(props: LaunchProps) {
             args: [
               selectedNetwork.superfluidHost,
               token,
-              address,
+              selectedNetwork.splitterFeeAdmin ?? address,
               eventArgs.distributionPool,
               SUPERAPP_SPLITTER_FEE_PORTION,
               [address],

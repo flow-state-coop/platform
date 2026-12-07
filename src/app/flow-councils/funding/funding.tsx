@@ -134,6 +134,7 @@ export default function Funding(props: FundingProps) {
     hostAddress: network?.superfluidHost ?? null,
     chainId: chainId ?? 0,
     connectedAddress: address,
+    feeAdmin: network?.splitterFeeAdmin,
   });
   const {
     acceptedToken,
@@ -143,8 +144,10 @@ export default function Funding(props: FundingProps) {
     impliedMaxMonthlyRate,
     hasStreamAdminRole,
     hasDefaultAdminRole,
+    feeAdminHasDefaultAdminRole,
     roundEndsAt,
     refetchRoundEnd,
+    refetchAdminRoles,
   } = splitterReads;
 
   const tokenInfo = useMemo(() => {
@@ -309,6 +312,10 @@ export default function Funding(props: FundingProps) {
   const [roundEndError, setRoundEndError] = useState("");
   const [isSchedulingRoundEnd, setIsSchedulingRoundEnd] = useState(false);
   const [isCancellingRoundEnd, setIsCancellingRoundEnd] = useState(false);
+
+  const [isTransferringFeeAdmin, setIsTransferringFeeAdmin] = useState(false);
+  const [transferFeeAdminError, setTransferFeeAdminError] = useState("");
+  const [transferFeeAdminSuccess, setTransferFeeAdminSuccess] = useState(false);
 
   const [streamFlashSuccess, setStreamFlashSuccess] = useState(false);
   const [depositFlashSuccess, setDepositFlashSuccess] = useState(false);
@@ -735,6 +742,101 @@ export default function Funding(props: FundingProps) {
     } finally {
       setIsCancellingRoundEnd(false);
     }
+  };
+
+  const feeAdmin = network?.splitterFeeAdmin;
+  const canTransferFeeAdmin =
+    !!feeAdmin &&
+    !!address &&
+    hasDefaultAdminRole === true &&
+    address.toLowerCase() !== feeAdmin.toLowerCase();
+
+  const handleTransferFeeAdmin = async () => {
+    if (
+      !address ||
+      !splitterAddress ||
+      !chainId ||
+      !publicClient ||
+      !feeAdmin ||
+      !canTransferFeeAdmin
+    ) {
+      return;
+    }
+
+    setIsTransferringFeeAdmin(true);
+    setTransferFeeAdminError("");
+
+    try {
+      if (feeAdminHasDefaultAdminRole !== true) {
+        const grantHash = await writeContract(wagmiConfig, {
+          address: splitterAddress,
+          abi: superAppSplitterAbi,
+          functionName: "grantRole",
+          args: [DEFAULT_ADMIN_ROLE, feeAdmin],
+          chainId,
+        });
+        await waitForReceipt(publicClient, grantHash);
+      }
+
+      const isFeeAdminGranted = await publicClient.readContract({
+        address: splitterAddress,
+        abi: superAppSplitterAbi,
+        functionName: "hasRole",
+        args: [DEFAULT_ADMIN_ROLE, feeAdmin],
+      });
+
+      if (!isFeeAdminGranted) {
+        throw new Error("The fee admin role was not granted");
+      }
+
+      const renounceHash = await writeContract(wagmiConfig, {
+        address: splitterAddress,
+        abi: superAppSplitterAbi,
+        functionName: "renounceRole",
+        args: [DEFAULT_ADMIN_ROLE, address],
+        chainId,
+      });
+      await waitForReceipt(publicClient, renounceHash);
+
+      setTransferFeeAdminSuccess(true);
+      refetchAdminRoles();
+    } catch (err) {
+      console.error(err);
+      setTransferFeeAdminError(sanitizeTxError(err));
+    } finally {
+      setIsTransferringFeeAdmin(false);
+    }
+  };
+
+  const renderTransferFeeAdminButton = () => {
+    if (connectedChain?.id !== chainId) {
+      return (
+        <Button
+          className="fs-lg fw-semi-bold py-4 rounded-4"
+          onClick={() => chainId && switchChain({ chainId })}
+        >
+          Switch Network
+        </Button>
+      );
+    }
+    return (
+      <Button
+        variant={transferFeeAdminSuccess ? "success" : "primary"}
+        disabled={transferFeeAdminSuccess || isTransferringFeeAdmin}
+        className="fs-lg fw-semi-bold py-4 rounded-4"
+        onClick={handleTransferFeeAdmin}
+      >
+        {transferFeeAdminSuccess ? (
+          <SuccessCheckmark />
+        ) : isTransferringFeeAdmin ? (
+          <Spinner size="sm" />
+        ) : feeAdminHasDefaultAdminRole === true ? (
+          "Renounce Fee Admin"
+        ) : (
+          "Transfer Fee Admin"
+        )}
+      </Button>
+    );
   };
 
   const handleRefreshSenders = async () => {
@@ -1657,6 +1759,32 @@ export default function Funding(props: FundingProps) {
             </Stack>
           </Card.Body>
         </Card>
+
+        {canTransferFeeAdmin || transferFeeAdminSuccess ? (
+          <Card className="bg-lace-100 rounded-4 border-0 p-4">
+            <Card.Header className="bg-transparent border-0 p-0">
+              <Card.Title className="fs-5 fw-semi-bold">
+                Transfer Fee Admin
+              </Card.Title>
+              <Card.Text className="text-info mb-0">
+                Your wallet holds the splitter&apos;s fee admin role. Hand it to
+                the Flow State fee admin ({truncateStr(feeAdmin ?? "", 14)}).
+                You keep the stream admin role to close streams and schedule the
+                round end.
+              </Card.Text>
+            </Card.Header>
+            <Card.Body className="p-0 mt-4">
+              <Stack direction="vertical" gap={3}>
+                {transferFeeAdminError ? (
+                  <Alert variant="danger" className="mb-0 fw-semi-bold">
+                    {transferFeeAdminError}
+                  </Alert>
+                ) : null}
+                {renderTransferFeeAdminButton()}
+              </Stack>
+            </Card.Body>
+          </Card>
+        ) : null}
 
         {/* Wizard nav */}
         <Stack direction="vertical" gap={3} className="mb-30">

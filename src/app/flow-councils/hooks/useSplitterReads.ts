@@ -20,8 +20,10 @@ export type SplitterReads = {
   impliedMaxMonthlyRate: bigint | null;
   hasStreamAdminRole: boolean | null;
   hasDefaultAdminRole: boolean | null;
+  feeAdminHasDefaultAdminRole: boolean | null;
   roundEndsAt: bigint | null;
   refetchRoundEnd: () => void;
+  refetchAdminRoles: () => void;
 };
 
 export default function useSplitterReads({
@@ -29,11 +31,13 @@ export default function useSplitterReads({
   hostAddress: hostAddr,
   chainId,
   connectedAddress,
+  feeAdmin,
 }: {
   splitterAddress: Address | null;
   hostAddress: Address | null;
   chainId: number;
   connectedAddress: Address | undefined;
+  feeAdmin: Address | undefined;
 }): SplitterReads {
   const { data: feePortionRaw } = useReadContract({
     address: splitterAddress ?? undefined,
@@ -89,13 +93,28 @@ export default function useSplitterReads({
     query: { enabled: !!splitterAddress && !!connectedAddress },
   });
 
-  const { data: hasDefaultAdminRole } = useReadContract({
+  const { data: hasDefaultAdminRole, refetch: refetchHasDefaultAdminRole } =
+    useReadContract({
+      address: splitterAddress ?? undefined,
+      abi: superAppSplitterAbi,
+      functionName: "hasRole",
+      args: connectedAddress
+        ? [DEFAULT_ADMIN_ROLE, connectedAddress]
+        : undefined,
+      chainId,
+      query: { enabled: !!splitterAddress && !!connectedAddress },
+    });
+
+  const {
+    data: feeAdminHasDefaultAdminRole,
+    refetch: refetchFeeAdminHasDefaultAdminRole,
+  } = useReadContract({
     address: splitterAddress ?? undefined,
     abi: superAppSplitterAbi,
     functionName: "hasRole",
-    args: connectedAddress ? [DEFAULT_ADMIN_ROLE, connectedAddress] : undefined,
+    args: feeAdmin ? [DEFAULT_ADMIN_ROLE, feeAdmin] : undefined,
     chainId,
-    query: { enabled: !!splitterAddress && !!connectedAddress },
+    query: { enabled: !!splitterAddress && !!feeAdmin },
   });
 
   const { data: roundEndsAtRaw, refetch: refetchRoundEndsAt } = useReadContract(
@@ -132,6 +151,11 @@ export default function useSplitterReads({
     refetchRoundEndsAt();
   };
 
+  const refetchAdminRoles = () => {
+    refetchHasDefaultAdminRole();
+    refetchFeeAdminHasDefaultAdminRole();
+  };
+
   return {
     acceptedToken: (acceptedToken as Address | undefined) ?? null,
     feePortion,
@@ -142,10 +166,15 @@ export default function useSplitterReads({
       hasStreamAdminRole === undefined ? null : Boolean(hasStreamAdminRole),
     hasDefaultAdminRole:
       hasDefaultAdminRole === undefined ? null : Boolean(hasDefaultAdminRole),
+    feeAdminHasDefaultAdminRole:
+      feeAdminHasDefaultAdminRole === undefined
+        ? null
+        : Boolean(feeAdminHasDefaultAdminRole),
     roundEndsAt:
       roundEndsAtRaw !== undefined && roundEndsAtRaw !== null
         ? BigInt(roundEndsAtRaw)
         : null,
     refetchRoundEnd,
+    refetchAdminRoles,
   };
 }
