@@ -11,6 +11,8 @@ import FormControl from "react-bootstrap/FormControl";
 import useFlowCouncil from "../hooks/flowCouncil";
 import useWriteBallot from "../hooks/writeBallot";
 import { getVoteSocialShare } from "../lib/socialShare";
+import { getNextEpochCutoff } from "../lib/votingEpochs";
+import { GOODBUILDERS_S5_COUNCIL_ADDRESS } from "../lib/constants";
 import { useMediaQuery } from "@/hooks/mediaQuery";
 import { isNumber } from "@/lib/utils";
 
@@ -45,6 +47,8 @@ export default function Ballot({
     newBallot?.votes?.map((a) => a.amount)?.reduce((a, b) => a + b, 0) ?? 0;
   const newVotesCount = newBallot?.votes?.length ?? 0;
   const maxVotingSpread = council?.maxVotingSpread ?? 0;
+  const earnsVotesEachEpoch =
+    councilAddress.toLowerCase() === GOODBUILDERS_S5_COUNCIL_ADDRESS;
 
   useEffect(() => {
     if (success) {
@@ -295,6 +299,20 @@ export default function Ballot({
           })}
         </Stack>
         <Stack direction="vertical" className="mt-3">
+          {earnsVotesEachEpoch && (
+            <p className="text-info fs-lg mb-3">
+              Community voters get 10 more votes each epoch if they submit a
+              ballot using more than 80% of their votes. Next cutoff{" "}
+              {getNextEpochCutoff(new Date()).toLocaleString(undefined, {
+                day: "numeric",
+                month: "long",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZoneName: "short",
+              })}
+              .
+            </p>
+          )}
           <Button
             variant={success ? "success" : "primary"}
             disabled={
