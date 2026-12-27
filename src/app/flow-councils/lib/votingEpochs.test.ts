@@ -18,10 +18,10 @@ describe("getNextEpochCutoff", () => {
     expect(cutoffAt("2026-12-16T11:55:00Z")).toBe("2027-01-06T11:55:00.000Z");
   });
 
-  it("holds the moved cutoff, then returns to the regular dates", () => {
+  it("holds the delayed cutoff, then continues every two weeks from it", () => {
     expect(cutoffAt("2026-12-30T11:55:00Z")).toBe("2027-01-06T11:55:00.000Z");
     expect(cutoffAt("2027-01-06T11:54:59Z")).toBe("2027-01-06T11:55:00.000Z");
-    expect(cutoffAt("2027-01-06T11:55:00Z")).toBe("2027-01-13T11:55:00.000Z");
-    expect(cutoffAt("2027-01-13T11:55:00Z")).toBe("2027-01-27T11:55:00.000Z");
+    expect(cutoffAt("2027-01-06T11:55:00Z")).toBe("2027-01-20T11:55:00.000Z");
+    expect(cutoffAt("2027-01-20T11:55:00Z")).toBe("2027-02-03T11:55:00.000Z");
   });
 });
