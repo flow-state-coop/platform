@@ -1,0 +1,65 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import UsdcFunding from "./UsdcFunding";
+
+const base = {
+  chainId: 8453,
+  wrapper: "0xD04383398dD2426297da660F9CCA3d439AF9ce1b",
+  underlying: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  balance: BigInt(0),
+  wrappedBalance: BigInt(0),
+};
+const arbitrum = {
+  ...base,
+  chainId: 42161,
+  wrapper: "0xfc55f2854e74b4f42d01a6d3daac4c52d9dfdcff",
+  underlying: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+};
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  cleanup();
+});
+
+describe("USDC funding for distribution pools", () => {
+  it.each([undefined, "other"])("stays hidden without opt-in (%s)", (flag) => {
+    vi.stubEnv("NEXT_PUBLIC_USDC_FUNDING", flag);
+    expect(render(<UsdcFunding {...base} />).container.childElementCount).toBe(
+      0,
+    );
+  });
+
+  it.each([
+    { props: base, slug: "base" },
+    { props: arbitrum, slug: "arbitrum" },
+  ])("opens the two fixed $slug markets", ({ props, slug }) => {
+    vi.stubEnv("NEXT_PUBLIC_USDC_FUNDING", "bitpont");
+    render(<UsdcFunding {...props} />);
+    const links = screen.getAllByRole("link", { hidden: true });
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      `https://www.bitpont.com/swap/${slug}/eth/usdc/#swap-workspace`,
+      `https://www.bitpont.com/bridge/solana/usdc/${slug}/usdc/#bridgeTicket`,
+    ]);
+    for (const link of links) {
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    }
+  });
+
+  it.each([
+    { chainId: 84532 },
+    { chainId: 42161 },
+    { wrapper: arbitrum.wrapper },
+    { underlying: undefined },
+    { underlying: "0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca" },
+    { balance: undefined },
+    { balance: BigInt(1) },
+    { wrappedBalance: BigInt(1) },
+  ])("ignores unsupported assets or balances %o", (override) => {
+    vi.stubEnv("NEXT_PUBLIC_USDC_FUNDING", "bitpont");
+    expect(
+      render(<UsdcFunding {...base} {...override} />).container
+        .childElementCount,
+    ).toBe(0);
+  });
+});

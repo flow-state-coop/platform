@@ -615,6 +615,11 @@ export default function DistributionPoolFunding(props: {
                 hasSuggestedTokenBalance={hasSuggestedTokenBalance}
                 ethBalance={ethBalance}
                 underlyingTokenBalance={underlyingTokenBalance}
+                underlyingTokenAddress={
+                  isSuperTokenWrapper && superfluidQueryRes
+                    ? tokenUnderlyingAddress
+                    : undefined
+                }
                 network={network}
                 superTokenInfo={token}
               />
