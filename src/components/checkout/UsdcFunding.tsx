@@ -20,6 +20,7 @@ type Props = {
   wrapper: string;
   underlying?: string;
   wrappedBalance: bigint;
+  realtimeBalance?: bigint;
   balance?: bigint;
 };
 
@@ -28,10 +29,14 @@ export default function UsdcFunding({
   wrapper,
   underlying,
   wrappedBalance,
+  realtimeBalance,
   balance,
 }: Props) {
   if (
     process.env.NEXT_PUBLIC_USDC_FUNDING !== "bitpont" ||
+    // A missing account snapshot also renders as zero in the checkout. Require
+    // the existing on-chain wrapper read to confirm the displayed balance.
+    realtimeBalance !== BigInt(0) ||
     wrappedBalance !== BigInt(0) ||
     balance !== BigInt(0)
   ) {

@@ -8,6 +8,7 @@ const base = {
   underlying: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   balance: BigInt(0),
   wrappedBalance: BigInt(0),
+  realtimeBalance: BigInt(0),
 };
 const arbitrum = {
   ...base,
@@ -46,6 +47,18 @@ describe("USDC funding for distribution pools", () => {
     }
   });
 
+  it("removes the links as soon as the on-chain balance changes", () => {
+    vi.stubEnv("NEXT_PUBLIC_USDC_FUNDING", "bitpont");
+    const { rerender } = render(<UsdcFunding {...base} />);
+    expect(screen.getByText("Need USDC on Base?")).toBeTruthy();
+    rerender(<UsdcFunding {...base} realtimeBalance={BigInt(1)} />);
+    expect(screen.queryByText("Need USDC on Base?")).toBeNull();
+    rerender(<UsdcFunding {...base} realtimeBalance={undefined} />);
+    expect(screen.queryByText("Need USDC on Base?")).toBeNull();
+    rerender(<UsdcFunding {...base} />);
+    expect(screen.getByText("Need USDC on Base?")).toBeTruthy();
+  });
+
   it.each([
     { chainId: 84532 },
     { chainId: 42161 },
@@ -55,6 +68,9 @@ describe("USDC funding for distribution pools", () => {
     { balance: undefined },
     { balance: BigInt(1) },
     { wrappedBalance: BigInt(1) },
+    { realtimeBalance: undefined },
+    { realtimeBalance: BigInt(1) },
+    { realtimeBalance: BigInt(-1) },
   ])("ignores unsupported assets or balances %o", (override) => {
     vi.stubEnv("NEXT_PUBLIC_USDC_FUNDING", "bitpont");
     expect(

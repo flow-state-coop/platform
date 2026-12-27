@@ -168,7 +168,7 @@ export default function DistributionPoolFunding(props: {
     isSuperTokenPure,
     underlyingAddress: tokenUnderlyingAddress,
   } = useSuperTokenType(token.address, network.id);
-  const { data: underlyingTokenBalance } = useBalance({
+  const { data: underlyingTokenBalance, isError: balanceError } = useBalance({
     address,
     chainId: network?.id,
     token: isSuperTokenNative ? void 0 : tokenUnderlyingAddress,
@@ -616,10 +616,14 @@ export default function DistributionPoolFunding(props: {
                 ethBalance={ethBalance}
                 underlyingTokenBalance={underlyingTokenBalance}
                 underlyingTokenAddress={
-                  isSuperTokenWrapper && superfluidQueryRes
+                  address &&
+                  isSuperTokenWrapper &&
+                  superfluidQueryRes &&
+                  !balanceError
                     ? tokenUnderlyingAddress
                     : undefined
                 }
+                realtimeSuperTokenBalance={balanceUntilUpdatedAt}
                 network={network}
                 superTokenInfo={token}
               />
