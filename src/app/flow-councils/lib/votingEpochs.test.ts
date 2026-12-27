@@ -10,11 +10,18 @@ describe("getNextEpochCutoff", () => {
   });
 
   it("returns the end of the running epoch", () => {
-    expect(cutoffAt("2026-12-16T14:15:00Z")).toBe("2026-12-30T11:55:00.000Z");
+    expect(cutoffAt("2026-12-16T14:15:00Z")).toBe("2027-01-06T11:55:00.000Z");
   });
 
   it("moves to the next epoch exactly at the cutoff", () => {
     expect(cutoffAt("2026-12-16T11:54:59Z")).toBe("2026-12-16T11:55:00.000Z");
-    expect(cutoffAt("2026-12-16T11:55:00Z")).toBe("2026-12-30T11:55:00.000Z");
+    expect(cutoffAt("2026-12-16T11:55:00Z")).toBe("2027-01-06T11:55:00.000Z");
+  });
+
+  it("holds the moved cutoff, then returns to the regular dates", () => {
+    expect(cutoffAt("2026-12-30T11:55:00Z")).toBe("2027-01-06T11:55:00.000Z");
+    expect(cutoffAt("2027-01-06T11:54:59Z")).toBe("2027-01-06T11:55:00.000Z");
+    expect(cutoffAt("2027-01-06T11:55:00Z")).toBe("2027-01-13T11:55:00.000Z");
+    expect(cutoffAt("2027-01-13T11:55:00Z")).toBe("2027-01-27T11:55:00.000Z");
   });
 });
