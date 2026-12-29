@@ -21,6 +21,7 @@ type Props = {
   underlying?: string;
   wrappedBalance: bigint;
   realtimeBalance?: bigint;
+  canSwapEth?: boolean;
   balance?: bigint;
 };
 
@@ -30,6 +31,7 @@ export default function UsdcFunding({
   underlying,
   wrappedBalance,
   realtimeBalance,
+  canSwapEth,
   balance,
 }: Props) {
   if (
@@ -60,14 +62,16 @@ export default function UsdcFunding({
         and fees. Bitpont may earn a fee. Keep ETH for gas and return here to
         wrap USDC into USDCx once it arrives.
       </p>
-      <a
-        className="d-block py-2"
-        href={`https://www.bitpont.com/swap/${slug}/eth/usdc/#swap-workspace`}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Swap ETH on {market.name} ↗
-      </a>
+      {canSwapEth && (
+        <a
+          className="d-block py-2"
+          href={`https://www.bitpont.com/swap/${slug}/eth/usdc/#swap-workspace`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Swap ETH on {market.name} ↗
+        </a>
+      )}
       <a
         className="d-block py-2"
         href={`https://www.bitpont.com/bridge/solana/usdc/${slug}/usdc/#bridgeTicket`}

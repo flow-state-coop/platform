@@ -146,7 +146,7 @@ export default function DistributionPoolFunding(props: {
     splitterUpdatedAtTimestamp ?? 0,
     BigInt(superAppFunderData?.totalNetFlowRate ?? 0),
   );
-  const { data: ethBalance } = useBalance({
+  const { data: ethBalance, isSuccess: ethBalanceReady } = useBalance({
     address,
     chainId: network.id,
     query: {
@@ -624,6 +624,7 @@ export default function DistributionPoolFunding(props: {
                     : undefined
                 }
                 realtimeSuperTokenBalance={balanceUntilUpdatedAt}
+                canSwapEth={ethBalanceReady && hasSufficientEthBalance}
                 network={network}
                 superTokenInfo={token}
               />

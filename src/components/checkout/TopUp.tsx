@@ -36,6 +36,7 @@ export type TopUpProps = {
   underlyingTokenBalance?: { value: bigint; formatted: string; symbol: string };
   underlyingTokenAddress?: string;
   realtimeSuperTokenBalance?: bigint;
+  canSwapEth?: boolean;
   network?: Network;
   superTokenInfo: Token;
   isSuperTokenPure: boolean;
@@ -459,6 +460,7 @@ export default function TopUp(props: TopUpProps) {
                 underlying={props.underlyingTokenAddress}
                 wrappedBalance={superTokenBalance}
                 realtimeBalance={props.realtimeSuperTokenBalance}
+                canSwapEth={props.canSwapEth}
                 balance={underlyingTokenBalance?.value}
               />
             </>

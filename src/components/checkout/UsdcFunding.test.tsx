@@ -4,6 +4,7 @@ import UsdcFunding from "./UsdcFunding";
 
 const base = {
   chainId: 8453,
+  canSwapEth: true,
   wrapper: "0xD04383398dD2426297da660F9CCA3d439AF9ce1b",
   underlying: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   balance: BigInt(0),
@@ -46,6 +47,25 @@ describe("USDC funding for distribution pools", () => {
       expect(link.getAttribute("rel")).toBe("noopener noreferrer");
     }
   });
+
+  it.each([base, arbitrum])(
+    "keeps the Solana route when ETH is unavailable or needed for gas on $chainId",
+    (props) => {
+      vi.stubEnv("NEXT_PUBLIC_USDC_FUNDING", "bitpont");
+      const { rerender } = render(
+        <UsdcFunding {...props} canSwapEth={undefined} />,
+      );
+      expect(screen.queryByText(/Swap ETH/)).toBeNull();
+      expect(screen.getByText(/Bridge USDC from Solana/)).toBeTruthy();
+
+      rerender(<UsdcFunding {...props} canSwapEth={true} />);
+      expect(screen.getByText(/Swap ETH/)).toBeTruthy();
+
+      rerender(<UsdcFunding {...props} canSwapEth={false} />);
+      expect(screen.queryByText(/Swap ETH/)).toBeNull();
+      expect(screen.getByText(/Bridge USDC from Solana/)).toBeTruthy();
+    },
+  );
 
   it("removes the links as soon as the on-chain balance changes", () => {
     vi.stubEnv("NEXT_PUBLIC_USDC_FUNDING", "bitpont");
