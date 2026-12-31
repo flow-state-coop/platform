@@ -80,6 +80,14 @@ export default function UsdcFunding({
       >
         Bridge USDC from Solana ↗
       </a>
+      <a
+        className="d-block py-2"
+        href={`https://www.bitpont.com/bridge/evm-56/usdc/${slug}/usdc/#bridgeTicket`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Bridge Binance-Peg USDC from BNB Smart Chain ↗
+      </a>
     </details>
   );
 }

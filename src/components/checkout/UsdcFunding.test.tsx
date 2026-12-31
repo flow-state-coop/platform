@@ -41,6 +41,7 @@ describe("USDC funding for distribution pools", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       `https://www.bitpont.com/swap/${slug}/eth/usdc/#swap-workspace`,
       `https://www.bitpont.com/bridge/solana/usdc/${slug}/usdc/#bridgeTicket`,
+      `https://www.bitpont.com/bridge/evm-56/usdc/${slug}/usdc/#bridgeTicket`,
     ]);
     for (const link of links) {
       expect(link.getAttribute("target")).toBe("_blank");
