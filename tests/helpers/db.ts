@@ -12,7 +12,7 @@ export const TEST_OUTSIDER_ADDRESS =
   "0x4444444444444444444444444444444444444444";
 export const TEST_COUNCIL_ADDRESS =
   "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef";
-export const TEST_CHAIN_ID = 10;
+export const TEST_CHAIN_ID = 42161;
 
 // Singleton shared across all test files in the same process. Vitest's
 // integration project forks per file (fileParallelism: false + forks pool),

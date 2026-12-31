@@ -46,7 +46,7 @@ import { mockPublicClient } from "@tests/helpers/publicClient";
 const db = getTestDb();
 
 const COUNCIL_ADDRESS = "0xc1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1";
-const OPTIMISM_CHAIN_ID = 10;
+const ARBITRUM_CHAIN_ID = 42161;
 
 afterAll(async () => {
   await resetDb(db);
@@ -101,7 +101,7 @@ describe("POST /api/flow-council/launch — listed flag", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: COUNCIL_ADDRESS,
         name: "Listed Round",
         listed: true,
@@ -129,7 +129,7 @@ describe("POST /api/flow-council/launch — listed flag", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: COUNCIL_ADDRESS,
         name: "Unlisted Round",
         listed: false,
@@ -158,7 +158,7 @@ describe("POST /api/flow-council/launch — listed flag", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: COUNCIL_ADDRESS,
         name: "Default Round",
       }),
@@ -187,7 +187,7 @@ describe("POST /api/flow-council/launch — listed flag", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: COUNCIL_ADDRESS,
         name: "Listed Round",
         listed: true,

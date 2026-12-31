@@ -47,7 +47,7 @@ const db = getTestDb();
 
 const NEW_COUNCIL_ADDRESS = "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1";
 const VALID_SPLITTER_ADDRESS = "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2";
-const OPTIMISM_CHAIN_ID = 10;
+const ARBITRUM_CHAIN_ID = 42161;
 const OP_SEPOLIA_CHAIN_ID = 11155420;
 const UNKNOWN_CHAIN_ID = 999_999;
 
@@ -99,7 +99,7 @@ describe("POST /api/flow-council/launch", () => {
     mockUnauthenticated();
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: NEW_COUNCIL_ADDRESS,
         name: "Round",
       }),
@@ -129,7 +129,7 @@ describe("POST /api/flow-council/launch", () => {
     mockSession(TEST_ADMIN_ADDRESS);
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: "not-an-address",
         name: "Round",
       }),
@@ -146,7 +146,7 @@ describe("POST /api/flow-council/launch", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: NEW_COUNCIL_ADDRESS,
         name: "Round",
       }),
@@ -164,7 +164,7 @@ describe("POST /api/flow-council/launch", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: NEW_COUNCIL_ADDRESS,
         name: "Impostor",
       }),
@@ -182,15 +182,15 @@ describe("POST /api/flow-council/launch", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: NEW_COUNCIL_ADDRESS,
-        name: "Optimism Round",
+        name: "Arbitrum Round",
         description: "test",
       }),
     );
     const body = await readJson(res);
     expect(body.success).toBe(true);
-    expect(body.round.chainId).toBe(OPTIMISM_CHAIN_ID);
+    expect(body.round.chainId).toBe(ARBITRUM_CHAIN_ID);
     expect(body.round.flowCouncilAddress).toBe(NEW_COUNCIL_ADDRESS);
     expect(body.round.superappSplitterAddress).toBeNull();
 
@@ -253,7 +253,7 @@ describe("POST /api/flow-council/launch", () => {
 
     const res = await POST(
       postRequest({
-        chainId: OPTIMISM_CHAIN_ID,
+        chainId: ARBITRUM_CHAIN_ID,
         flowCouncilAddress: NEW_COUNCIL_ADDRESS,
         name: "Round",
       }),

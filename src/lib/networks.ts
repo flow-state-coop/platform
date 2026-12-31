@@ -1,5 +1,5 @@
 import { Chain } from "viem";
-import { arbitrum, base, celo, optimism, optimismSepolia } from "viem/chains";
+import { arbitrum, base, celo, optimismSepolia } from "viem/chains";
 import { Network } from "@/types/network";
 
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
@@ -27,7 +27,6 @@ const FLOW_COUNCIL_NETWORK_LABELS: ReadonlySet<string> = new Set([
   "arbitrum-one",
   "base",
   "celo",
-  "optimism",
   "optimism-sepolia",
 ]);
 
@@ -40,7 +39,6 @@ const VIEM_CHAINS_BY_ID: Record<number, Chain> = {
   [arbitrum.id]: arbitrum,
   [base.id]: base,
   [celo.id]: celo,
-  [optimism.id]: optimism,
   [optimismSepolia.id]: optimismSepolia,
 };
 
@@ -192,59 +190,6 @@ const networks: Network[] = [
         symbol: "CELOx",
         address: "0x671425Ae1f272Bc6F79beC3ed5C4b00e9c628240",
         icon: "/celo.svg",
-      },
-    ],
-  },
-  {
-    id: 10,
-    name: "Optimism",
-    label: "optimism",
-    icon: "/optimism.svg",
-    rpcUrl: "https://optimism-rpc.publicnode.com",
-    blockExplorer: "https://optimistic.etherscan.io",
-    explorerApi: "https://explorer.optimism.io/api",
-    superfluidExplorer: "https://explorer.superfluid.finance/optimism-mainnet",
-    superfluidDashboard: "https://app.superfluid.finance",
-    superfluidSubgraph:
-      "https://subgraph-endpoints.superfluid.dev/optimism-mainnet/protocol-v1",
-    onRampLabel: "optimism",
-    flowSplitter: "0x25B64C200cf3362BaC6961353D38A1dbEB42e60E",
-    flowSplitterSubgraph: graphNetworkSubgraph(
-      "72GBzxX4BookcpjAybQMyuUMfm3gKCoueX5JHBnTt56j",
-    ),
-    flowCouncilFactory: "0x589232342bfeCb372dbbc01d17e8D112a27fF125",
-    flowCouncilSubgraph: graphNetworkSubgraph(
-      "ALonwCxpffeK1yBRj8ficdCJMcG5Xna1PuF3qgMMBFf2",
-    ),
-    superfluidHost: "0x567c4B141ED61923967cA25Ef4906C8781069a10",
-    recipientSuperappFactory: "0xC0d7774AbdFBD9a30BcC1b53E1A6D90d5804d934",
-    allo: "0x1133eA7Af70876e64665ecD07C0A0476d09465a1",
-    alloRegistry: "0x4AAcca72145e1dF2aeC137E1f3C5E3D75DB8b5f3",
-    gda: "0x68Ae17fa7a31b86F306c383277552fd4813b0d35",
-    gdaForwarder: "0x6DA13Bde224A05a288748d857b9e7DDEffd1dE08",
-    cfaForwarder: "0xcfA132E353cB4E398080B9700609bb008eceB125",
-    superAppSplitterFactory: "0x80F471302dc0e3D7ADc09C3808b9CB2b7C76232b",
-    splitterFeeAdmin: FLOW_STATE_SAFE,
-    tokens: [
-      {
-        symbol: "ETHx",
-        address: "0x4ac8bD1bDaE47beeF2D1c6Aa62229509b962Aa0d",
-        icon: "/eth.png",
-      },
-      {
-        symbol: "OPx",
-        address: "0x1828Bff08BD244F7990edDCd9B19cc654b33cDB4",
-        icon: "/optimism.svg",
-      },
-      {
-        symbol: "USDC.ex",
-        address: "0x8430F084B939208E2eDEd1584889C9A66B90562f",
-        icon: "/usdc.png",
-      },
-      {
-        symbol: "USDGLOx",
-        address: "0x9F41d0AA24E599fd8D0c180Ee3C0F609dc41c622",
-        icon: "/usdglo.png",
       },
     ],
   },

@@ -76,5 +76,9 @@ export async function generateMetadata({
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { chainId, councilId } = await params;
 
+  if (!networks.some((network) => network.id === Number(chainId))) {
+    return <div className="m-auto fs-1 fw-bold">Network Not Supported</div>;
+  }
+
   return <FlowCouncil chainId={Number(chainId)} councilId={councilId} />;
 }

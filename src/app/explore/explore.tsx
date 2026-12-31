@@ -24,7 +24,6 @@ type FlowCouncilFlowInfo = {
 
 type ExploreProps = {
   coreInflow: Inflow;
-  greenpillInflow: Inflow;
   guildGuildInflow: Inflow;
   chonesGuildInflow: Inflow;
   goodDollarPool: GDAPool;
@@ -46,7 +45,6 @@ const OCTANT_SNAPSHOT = {
 export default function Explore(props: ExploreProps) {
   const {
     coreInflow,
-    greenpillInflow,
     guildGuildInflow,
     chonesGuildInflow,
     goodDollarPool,
@@ -247,19 +245,6 @@ export default function Explore(props: ExploreProps) {
             activeStreamCount={goodDollarPool?.poolDistributors.length}
             tokenSymbol="G$"
             link="https://gooddollar.org"
-          />
-          <RoundCard
-            name="Greenpill Dev Guild"
-            image="/greenpill.png"
-            roundType="Flow Guild"
-            totalStreamedUntilUpdatedAt={BigInt(
-              greenpillInflow?.totalAmountStreamedInUntilUpdatedAt ?? 0,
-            ).toString()}
-            flowRate={BigInt(greenpillInflow?.totalInflowRate ?? 0).toString()}
-            updatedAt={greenpillInflow?.updatedAtTimestamp}
-            activeStreamCount={greenpillInflow?.activeIncomingStreamCount}
-            tokenSymbol="ETHx"
-            link="/flow-guilds/greenpilldevguild"
           />
           <RoundCard
             name="Chones Guild"

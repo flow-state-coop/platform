@@ -22,7 +22,7 @@ export type E2eFixture = {
 const MIN_DESCRIPTION = "x".repeat(CHARACTER_LIMITS.projectDescription.min);
 
 // Dedicated seeder: does NOT delegate to seedTestData because that helper
-// hardcodes chainId 10 and sentinel manager addresses. E2E needs the
+// hardcodes chainId 42161 and sentinel manager addresses. E2E needs the
 // TEST_PRIVATE_KEY-derived address as the manager so the connected wallet
 // can act on its own projects.
 export async function seedE2eFixture(

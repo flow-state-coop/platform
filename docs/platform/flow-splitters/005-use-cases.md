@@ -7,7 +7,7 @@ description: Ideas for how to use Flow Splitters.
 
 ## Restreaming Grants/Salaries
 
-Optimism’s Retroactive Public Goods Funding (RPGF) program streams its grant awards to recipients using Superfluid. Rather than periodically unwrapping the OPx Super Token to OP and batch processing payments, why not restream the grant in real-time?
+Some grant programs stream their awards to recipients using Superfluid. Rather than periodically unwrapping the Super Token and batch processing payments, why not restream the grant in real-time?
 
 Flow Splitters make it easy to set relative allocation splits and start/adjust/stop a single payment stream for your whole team. It saves administration time and makes your grant more impactful by getting your contributors paid faster.
 

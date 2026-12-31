@@ -61,26 +61,6 @@ export const flowGuildConfigs: {
       42161: { ETHx: { id: "0x2" } },
     },
   },
-  ["greenpilldevguild"]: {
-    id: "greenpilldevguild",
-    name: "Greenpill Dev Guild",
-    description:
-      "We unite builders dedicated to regenerative innovation, creating Ethereum-based tools and resources that empower regen communities.\n\nSupport our regenerative mission with a one-time donation or by opening a donation stream.",
-    logo: "/greenpill.png",
-    website:
-      "https://app.charmverse.io/greenpill-dev-guild/home-089855607278293",
-    github: "https://github.com/greenpill-dev-guild",
-    twitter: "https://x.com/gp_dev_guild",
-    farcaster: "https://farcaster.xyz/~/channel/greenpill-devs",
-    telegram: "",
-    discord: "https://discord.gg/ZJjft2EKz7",
-    defaultChainId: 10,
-    defaultToken: "ETHx",
-    safe: "0x49fa954b6c2cd14b4b3604ef1cc17ced20a9e42c",
-    flowSplitters: {
-      10: { ETHx: { id: "0x6" }, USDGLOx: { id: "0x5" } },
-    },
-  },
   ["guild-guild"]: {
     id: "guild-guild",
     name: "Guild Guild",

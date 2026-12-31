@@ -217,5 +217,5 @@ On `PATCH`, `nftConfig` moves as a **whole object or not at all**. Omitting it l
 Because ERC-721 groups have no token ID to distinguish them, this means **one group per ERC-721 collection per council**. Tiering happens across distinct collections, or across token IDs within one ERC-1155.
 
 :::note[Bot wallet spend]
-NFT claims extend the Flow State bot's on-chain spending from Celo alone to **Arbitrum, Base, Optimism, and OP Sepolia**. Funding and low-balance monitoring for those chains already exist; this is informational, not a setup step.
+NFT claims extend the Flow State bot's on-chain spending from Celo alone to **Arbitrum, Base, and OP Sepolia**. Funding and low-balance monitoring for those chains already exist; this is informational, not a setup step.
 :::

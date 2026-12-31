@@ -23,7 +23,7 @@ describe("isSplitterFactoryDeployed", () => {
     expect(isSplitterFactoryDeployed(network)).toBe(false);
   });
 
-  it.each(["arbitrum-one", "base", "celo", "optimism", "optimism-sepolia"])(
+  it.each(["arbitrum-one", "base", "celo", "optimism-sepolia"])(
     "returns true for a real factory address on %s",
     (label) => {
       const network = networks.find((n) => n.label === label);

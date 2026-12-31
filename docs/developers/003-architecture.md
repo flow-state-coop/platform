@@ -53,7 +53,6 @@ Supported chains are defined in `src/lib/networks.ts`. Each `Network` entry carr
 | Arbitrum One | 42161 | mainnet |
 | Base | 8453 | mainnet |
 | Celo | 42220 | mainnet |
-| Optimism | 10 | mainnet |
 | OP Sepolia | 11155420 | testnet |
 
 :::info

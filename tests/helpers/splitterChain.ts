@@ -10,7 +10,7 @@ export const TEST_POOL_ID = "42";
 export const TEST_POOL_ADDRESS = "0x1234567890123456789012345678901234567890";
 export const TEST_TOKEN_ADDRESS = "0x0987654321098765432109876543210987654321";
 export const TEST_POOL_ADMIN = "0x2222222222222222222222222222222222222222";
-export const TEST_SPLITTER_CHAIN_ID = 10;
+export const TEST_SPLITTER_CHAIN_ID = 42161;
 
 export const splitterChain = {
   // Empty means the pool has no admins, so it is permanently immutable.

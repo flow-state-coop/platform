@@ -9,7 +9,7 @@ import {
   Chain,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { optimism, arbitrum, base, optimismSepolia } from "wagmi/chains";
+import { arbitrum, base, optimismSepolia } from "wagmi/chains";
 import { erc721Abi } from "@/lib/abi/erc721";
 import { networks } from "@/lib/networks";
 import { errorResponse } from "../utils";
@@ -36,7 +36,6 @@ const contractAddresses: {
 };
 
 const chains: { [id: number]: Chain } = {
-  10: optimism,
   42161: arbitrum,
   8453: base,
   11155420: optimismSepolia,

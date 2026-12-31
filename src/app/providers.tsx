@@ -16,7 +16,7 @@ import {
   rainbowWallet,
 } from "@rainbow-me/rainbowkit/wallets";
 import { createConfig, WagmiProvider, useAccount } from "wagmi";
-import { arbitrum, base, celo, optimism, optimismSepolia } from "wagmi/chains";
+import { arbitrum, base, celo, optimismSepolia } from "wagmi/chains";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import Alert from "react-bootstrap/Alert";
 import posthog from "posthog-js";
@@ -32,7 +32,7 @@ import { WALLET_CONNECT_PROJECT_ID, DEFAULT_CHAIN_ID } from "@/lib/constants";
 import "@rainbow-me/rainbowkit/styles.css";
 import "@/styles.scss";
 
-const chains = [arbitrum, base, celo, optimism, optimismSepolia] as const;
+const chains = [arbitrum, base, celo, optimismSepolia] as const;
 
 const connectors = connectorsForWallets(
   [
@@ -60,9 +60,6 @@ const config = createConfig({
     ),
     [base.id]: http(networks.find((network) => network.id === base.id)!.rpcUrl),
     [celo.id]: http(networks.find((network) => network.id === celo.id)!.rpcUrl),
-    [optimism.id]: http(
-      networks.find((network) => network.id === optimism.id)!.rpcUrl,
-    ),
     [optimismSepolia.id]: http(
       networks.find((network) => network.id === optimismSepolia.id)!.rpcUrl,
     ),

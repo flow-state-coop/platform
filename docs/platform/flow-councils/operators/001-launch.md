@@ -7,7 +7,7 @@ description: How to configure and deploy Flow Councils
 
 You can deploy a Flow Council yourself—no code required—from the
 [launchpad](https://flowstate.network/flow-councils/launch). Flow Councils are
-available on Arbitrum One, Base, Celo, and OP Mainnet.
+available on Arbitrum One, Base, and Celo.
 
 Each Flow Council is configured to distribute a single
 [Superfluid Super Token](https://docs.superfluid.org/docs/concepts/overview/super-tokens).

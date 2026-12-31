@@ -12,7 +12,6 @@ export const SPLITTER_UNLOCK_PRICE_LABEL = "10 USDC";
 // it is refused: adding a network means deciding its pricing here, not getting
 // a free API by omission.
 export const SPLITTER_UNLOCK_USDC: Record<number, Address> = {
-  10: "0x0b2C639c533813f4Aa9D7837CAF62653d097Ff85",
   8453: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   42161: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
   42220: "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
