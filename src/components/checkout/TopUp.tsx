@@ -11,6 +11,7 @@ import { Step } from "@/types/checkout";
 import { Network } from "@/types/network";
 import { Token } from "@/types/token";
 import { useMediaQuery } from "@/hooks/mediaQuery";
+import UsdcFunding from "./UsdcFunding";
 import {
   TimeInterval,
   fromTimeUnitsToSeconds,
@@ -33,6 +34,9 @@ export type TopUpProps = {
   hasSuggestedTokenBalance: boolean;
   ethBalance?: { value: bigint; formatted: string; symbol: string };
   underlyingTokenBalance?: { value: bigint; formatted: string; symbol: string };
+  underlyingTokenAddress?: string;
+  realtimeSuperTokenBalance?: bigint;
+  canSwapEth?: boolean;
   network?: Network;
   superTokenInfo: Token;
   isSuperTokenPure: boolean;
@@ -450,6 +454,15 @@ export default function TopUp(props: TopUpProps) {
                   </Button>
                 </Stack>
               </Stack>
+              <UsdcFunding
+                chainId={network?.id}
+                wrapper={superTokenInfo.address}
+                underlying={props.underlyingTokenAddress}
+                wrappedBalance={superTokenBalance}
+                realtimeBalance={props.realtimeSuperTokenBalance}
+                canSwapEth={props.canSwapEth}
+                balance={underlyingTokenBalance?.value}
+              />
             </>
           )}
           <Stack
