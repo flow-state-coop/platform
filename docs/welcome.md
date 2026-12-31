@@ -5,7 +5,7 @@ description: "Continuous funding apps, payment tools, & incentive systems powere
 ---
 
 # Welcome to Flow State
-Flow State is a streaming money platform operated by Adesia SRL.
+Flow State is a streaming money platform.
 
 We believe that streams are the ultimate form of programmable money—real-time, dynamic, & composable. We build tools so that every web3 builder, team, DAO, and community can leverage their superpowers. This includes streaming grant strategies ([Flow QF](/flow-qf), aka Streaming Quadratic Funding), simplified team stream management (Flow Splitters), continuous ecosystem builder programs (Flow Councils), and more.
 

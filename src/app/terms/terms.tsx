@@ -379,14 +379,14 @@ export default function Terms() {
       <p className="mt-1">
         If you believe that any content made available on or through the
         Services infringes a copyright that you own or control, you may report
-        it to us by email at info@adesia.it. Your report should: (a) identify
-        the copyrighted work you believe has been infringed; (b) identify the
-        allegedly infringing material and provide information reasonably
-        sufficient to allow us to locate it on the Services; (c) provide your
-        contact information, including your name and email address; and (d)
-        include a statement that you have a good-faith belief that the use of
-        the material is not authorized by the copyright owner, its agent, or the
-        law.
+        it to us by email at info@flowstate.network. Your report should: (a)
+        identify the copyrighted work you believe has been infringed; (b)
+        identify the allegedly infringing material and provide information
+        reasonably sufficient to allow us to locate it on the Services; (c)
+        provide your contact information, including your name and email address;
+        and (d) include a statement that you have a good-faith belief that the
+        use of the material is not authorized by the copyright owner, its agent,
+        or the law.
       </p>
       <p>
         We will review reports submitted under this section and, where we

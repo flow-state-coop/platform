@@ -144,8 +144,9 @@ export default function Privacy() {
         third-party platforms such as X and Farcaster. Do not include personal
         information in this content that you do not want to be public. You can
         update or remove this content through the round admin tools or by
-        contacting us at info@adesia.it, but copies cached by third-party
-        link-preview services may persist for a period of time after removal.
+        contacting us at info@flowstate.network, but copies cached by
+        third-party link-preview services may persist for a period of time after
+        removal.
       </p>
       <p className="mt-3 fs-5">How We Use Data</p>
       <p>
@@ -258,7 +259,7 @@ export default function Privacy() {
         The Services are intended for a general audience and are not directed at
         children. We do not knowingly receive personal information from
         children. If you believe we have received personal information about a
-        child under the age of 18, please contact us at info@adesia.it.
+        child under the age of 18, please contact us at info@flowstate.network.
       </p>
       <p className="mt-3 fs-5">Unique Jurisdictions</p>
       <i>Additional Notice to California Residents (“CCPA Notice”)</i>
@@ -295,7 +296,7 @@ export default function Privacy() {
       <i>Submitting a Request</i>
       <p className="mt-1">
         You can submit a request for information, access, or deletion to
-        info@adesia.it.
+        info@flowstate.network.
       </p>
       <i>Identity Verification</i>
       <p className="mt-1">
@@ -337,8 +338,8 @@ export default function Privacy() {
       </p>
       <p>
         To exercise any of your rights under the GDPR, please contact us at
-        info@adesia.it. We may require additional information from you to
-        process your request. Please note that we may retain information as
+        info@flowstate.network. We may require additional information from you
+        to process your request. Please note that we may retain information as
         necessary to fulfill the purpose for which it was collected and may
         continue to do so even after a data subject request in accordance with
         our legitimate interests, including to comply with our legal
@@ -356,7 +357,7 @@ export default function Privacy() {
       <i>Contact Us</i>
       <p className="mb-5">
         If you have any questions about this Policy or how we collect, use, or
-        share your information, please contact us at info@adesia.it.
+        share your information, please contact us at info@flowstate.network.
       </p>
     </Stack>
   );
