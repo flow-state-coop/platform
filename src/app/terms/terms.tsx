@@ -15,13 +15,13 @@ export default function Terms() {
       <p>Last Updated: 31 December 2026</p>
       <i>Acceptance of Terms</i>
       <p className="mt-1">
-        Adesia SRL, an Italian limited liability company (referred to herein as
-        “Adesia”, “we”, “our”, or “us”), operates Flow State, a blockchain-based
-        toolkit enabling individuals and communities (“Users”) to build, fund,
-        and make collective decisions for shared impact. This is done through
-        the development and exposure of open source software that allows Users
-        to interact with Flow State and its technology components, community,
-        and resources.
+        Adesia SRL (P.IVA 02467940686), an Italian limited liability company
+        (referred to herein as “Adesia”, “we”, “our”, or “us”), operates Flow
+        State, a blockchain-based toolkit enabling individuals and communities
+        (“Users”) to build, fund, and make collective decisions for shared
+        impact. This is done through the development and exposure of open source
+        software that allows Users to interact with Flow State and its
+        technology components, community, and resources.
       </p>
       <p>
         These Terms of Use (the "Agreement", or “Terms”) explain the terms and

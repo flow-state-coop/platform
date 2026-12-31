@@ -14,13 +14,14 @@ export default function Privacy() {
       <p className="text-info m-0">Flow State</p>
       <p>Last Updated: 31 December 2026</p>
       <p className="mt-1">
-        This privacy policy (“Policy”) describes how Adesia SRL, an Italian
-        limited liability company (referred to herein as “Adesia”, “we”, “our”,
-        or “us”), the operator of Flow State and the data controller, collects,
-        uses, shares, and stores personal information of users of this website,
-        https://flowstate.network/ (the “Site”). This Policy applies to the
-        Site, subsite, applications, products, and services (collectively,
-        “Services”) on or in which it is posted, linked, or referenced.
+        This privacy policy (“Policy”) describes how Adesia SRL (P.IVA
+        02467940686), an Italian limited liability company (referred to herein
+        as “Adesia”, “we”, “our”, or “us”), the operator of Flow State and the
+        data controller, collects, uses, shares, and stores personal information
+        of users of this website, https://flowstate.network/ (the “Site”). This
+        Policy applies to the Site, subsite, applications, products, and
+        services (collectively, “Services”) on or in which it is posted, linked,
+        or referenced.
       </p>
       <p className="mt-3 fs-5">High-Level Summary</p>
       <p>
