@@ -12,7 +12,7 @@ export default function Terms() {
     >
       <h1 className="fs-3 m-0">Terms of Use</h1>
       <p className="text-info m-0">Flow State</p>
-      <p>Last Updated: 30 December 2026</p>
+      <p>Last Updated: 31 December 2026</p>
       <i>Acceptance of Terms</i>
       <p className="mt-1">
         Adesia SRL, an Italian limited liability company (referred to herein as
@@ -50,36 +50,36 @@ export default function Terms() {
       <i>Eligibility</i>
       <p className="mt-1">
         You represent and warrant that you: (a) are of legal age to form a
-        binding contract; (e.g., 18 years old in the United States) (b) have not
-        previously been suspended or removed from using our Services; and (c)
-        have full power and authority to enter into this agreement and in doing
-        so will not violate any other agreement to which you are a party. If you
-        are registering to use the Services on behalf of a legal entity, you
-        further represent and warrant that such legal entity is duly organized
-        and validly existing under the applicable laws of the jurisdiction of
-        its organization, and you are duly authorized by such legal entity to
-        act on its behalf.
+        binding contract; (e.g., 18 years old in Italy) (b) have not previously
+        been suspended or removed from using our Services; and (c) have full
+        power and authority to enter into this agreement and in doing so will
+        not violate any other agreement to which you are a party. If you are
+        registering to use the Services on behalf of a legal entity, you further
+        represent and warrant that such legal entity is duly organized and
+        validly existing under the applicable laws of the jurisdiction of its
+        organization, and you are duly authorized by such legal entity to act on
+        its behalf.
       </p>
       <p>
         You further represent that you are not (a) the subject of economic or
         trade sanctions administered or enforced by any governmental authority
         or otherwise designated on any list of prohibited or restricted parties
-        (including but not limited to the list maintained by the Office of
-        Foreign Assets Control of the U.S. Department of the Treasury) or (b) a
-        citizen, resident, or organized in a jurisdiction or territory that is
-        the subject of comprehensive country-wide, territory-wide, or regional
-        economic sanctions by the United States. Finally, you represent that
-        your access and use of any of our Services will fully comply with all
-        applicable laws and regulations, and that you will not access or use any
-        of our Services to conduct, promote, or otherwise facilitate any illegal
-        activity.
+        (including but not limited to the consolidated list of the European
+        Union and the list maintained by the Office of Foreign Assets Control of
+        the U.S. Department of the Treasury) or (b) a citizen, resident, or
+        organized in a jurisdiction or territory that is the subject of
+        comprehensive country-wide, territory-wide, or regional economic
+        sanctions by the European Union or the United States. Finally, you
+        represent that your access and use of any of our Services will fully
+        comply with all applicable laws and regulations, and that you will not
+        access or use any of our Services to conduct, promote, or otherwise
+        facilitate any illegal activity.
       </p>
       <p className="mb-3">
-        NOTICE: This Agreement contains important information, including a
-        binding arbitration provision and a class action waiver, both of which
-        impact your rights as to how disputes are resolved. Our Services are
-        only available to you — and you should only access any of our Services —
-        if you agree completely with these Terms.
+        NOTICE: This Agreement contains important information, including
+        limitations on our liability to you. Our Services are only available to
+        you — and you should only access any of our Services — if you agree
+        completely with these Terms.
       </p>
       <p className="fs-5">Your Responsibilities</p>
       <i>Prohibited Activity</i>
@@ -120,8 +120,7 @@ export default function Terms() {
         Activity that violates any applicable law, rule, or regulation
         concerning the trading of securities or derivatives, including, but not
         limited to, the unregistered offering of securities and the offering of
-        leveraged and margined commodity products to retail customers in the
-        United States.
+        leveraged and margined products to retail customers where prohibited.
       </p>
       <i>Sale of Stolen Property</i>
       <p className="mt-1">
@@ -145,10 +144,8 @@ export default function Terms() {
       </p>
       <i>Any Other Unlawful Conduct</i>
       <p className="mt-1 mb-3">
-        Activity that violates any applicable law, rule, or regulation of the
-        United States or another relevant jurisdiction, including, but not
-        limited to, the restrictions and regulatory requirements imposed by U.S.
-        law.
+        Activity that violates any applicable law, rule, or regulation of Italy,
+        the European Union, or another relevant jurisdiction.
       </p>
       <p className="fs-5">Transactions</p>
       <p>

@@ -12,7 +12,7 @@ export default function Privacy() {
     >
       <h1 className="fs-3 m-0">Privacy Policy</h1>
       <p className="text-info m-0">Flow State</p>
-      <p>Last Updated: 30 December 2026</p>
+      <p>Last Updated: 31 December 2026</p>
       <p className="mt-1">
         This privacy policy (“Policy”) describes how Adesia SRL, an Italian
         limited liability company (referred to herein as “Adesia”, “we”, “our”,
@@ -28,19 +28,19 @@ export default function Privacy() {
         <Link href="/terms">Terms of Use</Link>, and consent to our collection,
         use, disclosure, and retention of your information as described in this
         Policy. If you have not done so already, please also review our Terms of
-        Use. The terms of use contain provisions that limit our liability to you
-        and require you to resolve any dispute with us on an individual basis
-        and not as part of any class or representative action. IF YOU DO NOT
-        AGREE WITH ANY PART OF THIS PRIVACY POLICY OR OUR TERMS OF USE, THEN
-        PLEASE DO NOT USE ANY OF THE SERVICES.
+        Use. The terms of use contain provisions that limit our liability to
+        you. IF YOU DO NOT AGREE WITH ANY PART OF THIS PRIVACY POLICY OR OUR
+        TERMS OF USE, THEN PLEASE DO NOT USE ANY OF THE SERVICES.
       </p>
       <p>
-        Adesia does not collect and/or store personal data, such as first name,
-        last name, street address, date of birth, email address, or IP address,
-        in connection with your use of the Services.
+        You can browse the Services without giving us your name or contact
+        details. If you create a profile, apply to a round, manage a project or
+        round, or send messages, we store the information you provide, such as
+        your wallet address, display name, email address, Telegram handle,
+        social links, application content, and messages.
       </p>
       <p>
-        Adesia collects non-identifiable data, such as public on-chain data, and
+        Adesia also collects usage data, such as public on-chain data, and
         off-chain data like device type, browser version, pages you view, page
         interactions, etc. We use an EU-based PostHog service for anonymized web
         analytics and session replays. We mask all input values and any
@@ -132,8 +132,8 @@ export default function Privacy() {
       <p className="mt-1">
         If you specifically provide us with information (such as your email
         address or other contact information), we may use that information for
-        the purposes described when you provide it to us. You do not need to
-        provide us with any personal data to use the Services.
+        the purposes described when you provide it to us. Some features, such as
+        applying to a round or receiving email notifications, require it.
       </p>
       <i>Content you publish through the Services</i>
       <p className="mt-1">
@@ -256,8 +256,7 @@ export default function Privacy() {
       <i>Age Requirements</i>
       <p className="mt-1">
         The Services are intended for a general audience and are not directed at
-        children. We do not knowingly receive personal information (as defined
-        by the U.S. Children’s Privacy Protection Act, or “COPPA”) from
+        children. We do not knowingly receive personal information from
         children. If you believe we have received personal information about a
         child under the age of 18, please contact us at info@adesia.it.
       </p>
@@ -327,7 +326,9 @@ export default function Privacy() {
         include the right to (i) request access and obtain a copy of your
         personal data, (ii) request rectification or erasure of your personal
         data, (iii) object to or restrict the processing of your personal data;
-        and (iv) request portability of your personal data. Additionally, you
+        and (iv) request portability of your personal data. You also have the
+        right to lodge a complaint with a supervisory authority, which in Italy
+        is the Garante per la protezione dei dati personali. Additionally, you
         may withdraw your consent to our collection at any time. Nevertheless,
         we cannot edit or delete information that is stored on a particular
         blockchain. Information such as your transaction data, blockchain wallet
