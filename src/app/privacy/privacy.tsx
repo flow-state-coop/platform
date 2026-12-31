@@ -12,12 +12,12 @@ export default function Privacy() {
     >
       <h1 className="fs-3 m-0">Privacy Policy</h1>
       <p className="text-info m-0">Flow State</p>
-      <p>Last Updated: 3 July 2026</p>
+      <p>Last Updated: 30 December 2026</p>
       <p className="mt-1">
-        This privacy policy (“Policy”) describes how Flow State LCA, a
-        Colorado-based limited cooperative association (referred to herein as
-        “Flow State”, the “Cooperative”, “we”, “our”, or “us”) collects, uses,
-        shares, and stores personal information of users of this website,
+        This privacy policy (“Policy”) describes how Adesia SRL, an Italian
+        limited liability company (referred to herein as “Adesia”, “we”, “our”,
+        or “us”), the operator of Flow State and the data controller, collects,
+        uses, shares, and stores personal information of users of this website,
         https://flowstate.network/ (the “Site”). This Policy applies to the
         Site, subsite, applications, products, and services (collectively,
         “Services”) on or in which it is posted, linked, or referenced.
@@ -35,18 +35,18 @@ export default function Privacy() {
         PLEASE DO NOT USE ANY OF THE SERVICES.
       </p>
       <p>
-        Flow State does not collect and/or store personal data, such as first
-        name, last name, street address, date of birth, email address, or IP
-        address, in connection with your use of the Services.
+        Adesia does not collect and/or store personal data, such as first name,
+        last name, street address, date of birth, email address, or IP address,
+        in connection with your use of the Services.
       </p>
       <p>
-        Flow State collects non-identifiable data, such as public on-chain data,
-        and off-chain data like device type, browser version, pages you view,
-        page interactions, etc. We use an EU-based PostHog service for
-        anonymized web analytics and session replays. We mask all input values
-        and any personally identifying information in session replays because we
-        have no interest in identifying individual users. These efforts help
-        drive production vision and optimize user experiences.
+        Adesia collects non-identifiable data, such as public on-chain data, and
+        off-chain data like device type, browser version, pages you view, page
+        interactions, etc. We use an EU-based PostHog service for anonymized web
+        analytics and session replays. We mask all input values and any
+        personally identifying information in session replays because we have no
+        interest in identifying individual users. These efforts help drive
+        production vision and optimize user experiences.
       </p>
       <p>
         If you specifically sign up to receive emails from us, we will store
@@ -54,8 +54,7 @@ export default function Privacy() {
         unsubscribe at any time.
       </p>
       <p>
-        Flow State will continue to explore methods to protect consumers'
-        privacy.
+        Adesia will continue to explore methods to protect consumers' privacy.
       </p>
       <p>
         Users are empowered to explore client-side privacy techniques and tools.
@@ -125,12 +124,9 @@ export default function Privacy() {
       </p>
       <i>Biographical information</i>
       <p className="mt-1">
-        If you apply for membership in the Flow State cooperative, we will
-        collect information you provide to us through a form, including name,
-        email, and wallet address. If you apply for a job with us, we will
-        collect information through a form, including name, email phone, work
-        and immigration status, and any other resume, cover letter, or free form
-        text you include.
+        If you apply for a job with us, we will collect information through a
+        form, including name, email phone, work and immigration status, and any
+        other resume, cover letter, or free form text you include.
       </p>
       <i>Information you specifically provide us</i>
       <p className="mt-1">
@@ -143,14 +139,13 @@ export default function Privacy() {
       <p className="mt-1">
         If you administer a funding round through the Services, the round names,
         descriptions, logos, images, social media handles, and share message
-        text you provide are stored with Flow State and its infrastructure
-        providers and are publicly displayed, including in link previews
-        rendered by third-party platforms such as X and Farcaster. Do not
-        include personal information in this content that you do not want to be
-        public. You can update or remove this content through the round admin
-        tools or by contacting us at info@flowstate.network, but copies cached
-        by third-party link-preview services may persist for a period of time
-        after removal.
+        text you provide are stored with Adesia and its infrastructure providers
+        and are publicly displayed, including in link previews rendered by
+        third-party platforms such as X and Farcaster. Do not include personal
+        information in this content that you do not want to be public. You can
+        update or remove this content through the round admin tools or by
+        contacting us at info@adesia.it, but copies cached by third-party
+        link-preview services may persist for a period of time after removal.
       </p>
       <p className="mt-3 fs-5">How We Use Data</p>
       <p>
@@ -173,7 +168,7 @@ export default function Privacy() {
         We may use data to protect against, investigate, and stop fraudulent,
         unauthorized, or illegal activity. We may also use it to address
         security risks, solve potential security issues such as bugs, enforce
-        our agreements, and protect our users and Cooperative.
+        our agreements, and protect our users and Adesia.
       </p>
       <i>Legal compliance</i>
       <p className="mt-1">
@@ -211,16 +206,15 @@ export default function Privacy() {
         We may share your data in the course of litigation, regulatory
         proceedings, compliance measures, and when compelled by subpoena, court
         order, or other legal procedure. We may also share data when we believe
-        it is necessary to prevent harm to our users, our Cooperative, or
-        others, and to enforce our agreements and policies, including our Terms
-        of Service.
+        it is necessary to prevent harm to our users, Adesia, or others, and to
+        enforce our agreements and policies, including our Terms of Service.
       </p>
       <i>Safety and Security</i>
       <p className="mt-1">
         We may share data to protect against, investigate, and stop fraudulent,
         unauthorized, or illegal activity. We may also use it to address
         security risks, solve potential security issues such as bugs, enforce
-        our agreements, and protect our users, Cooperative, and ecosystem.
+        our agreements, and protect our users, Adesia, and our ecosystem.
       </p>
       <i>Business changes</i>
       <p className="mt-1">
@@ -265,7 +259,7 @@ export default function Privacy() {
         children. We do not knowingly receive personal information (as defined
         by the U.S. Children’s Privacy Protection Act, or “COPPA”) from
         children. If you believe we have received personal information about a
-        child under the age of 18, please contact us at info@flowstate.network.
+        child under the age of 18, please contact us at info@adesia.it.
       </p>
       <p className="mt-3 fs-5">Unique Jurisdictions</p>
       <i>Additional Notice to California Residents (“CCPA Notice”)</i>
@@ -302,7 +296,7 @@ export default function Privacy() {
       <i>Submitting a Request</i>
       <p className="mt-1">
         You can submit a request for information, access, or deletion to
-        info@flowstate.network.
+        info@adesia.it.
       </p>
       <i>Identity Verification</i>
       <p className="mt-1">
@@ -342,8 +336,8 @@ export default function Privacy() {
       </p>
       <p>
         To exercise any of your rights under the GDPR, please contact us at
-        info@flowstate.network. We may require additional information from you
-        to process your request. Please note that we may retain information as
+        info@adesia.it. We may require additional information from you to
+        process your request. Please note that we may retain information as
         necessary to fulfill the purpose for which it was collected and may
         continue to do so even after a data subject request in accordance with
         our legitimate interests, including to comply with our legal
@@ -355,13 +349,13 @@ export default function Privacy() {
       <p className="mt-1">
         If we make material changes to this Policy, we will notify you via the
         Services. Nevertheless, your continued use of the Services reflects your
-        periodic review of this Policy and other Cooperative terms, and
-        indicates your consent to them.
+        periodic review of this Policy and other Adesia terms, and indicates
+        your consent to them.
       </p>
       <i>Contact Us</i>
       <p className="mb-5">
         If you have any questions about this Policy or how we collect, use, or
-        share your information, please contact us at info@flowstate.network.
+        share your information, please contact us at info@adesia.it.
       </p>
     </Stack>
   );

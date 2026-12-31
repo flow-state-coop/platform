@@ -12,40 +12,40 @@ export default function Terms() {
     >
       <h1 className="fs-3 m-0">Terms of Use</h1>
       <p className="text-info m-0">Flow State</p>
-      <p>Last Updated: 3 July 2026</p>
+      <p>Last Updated: 30 December 2026</p>
       <i>Acceptance of Terms</i>
       <p className="mt-1">
-        Flow State LCA, a Colorado-based limited cooperative association
-        (referred to herein as “Flow State”, “we”, “our”, or “us”), provides a
-        blockchain-based toolkit enabling individuals and communities (“Users”)
-        to build, fund, and make collective decisions for shared impact. This is
-        done through the development and exposure of open source software that
-        allows Users to interact with Flow State and its technology components,
-        community, and resources.
+        Adesia SRL, an Italian limited liability company (referred to herein as
+        “Adesia”, “we”, “our”, or “us”), operates Flow State, a blockchain-based
+        toolkit enabling individuals and communities (“Users”) to build, fund,
+        and make collective decisions for shared impact. This is done through
+        the development and exposure of open source software that allows Users
+        to interact with Flow State and its technology components, community,
+        and resources.
       </p>
       <p>
         These Terms of Use (the "Agreement", or “Terms”) explain the terms and
         conditions by which you may access and use the products and protocols
-        provided by Flow State. The products and protocols (the “Services”)
-        shall include, but shall not necessarily be limited to Streaming
-        Quadratic Funding, the Flow State website (http://flowstate.network/),
-        Flow State Patronage, and other partnered products denoted with Flow
-        State’s brandmark. By using or otherwise accessing the Services, or
-        clicking to accept or agree to these Terms where that option is made
-        available, you accept and agree to these Terms, consent to the
-        collection, use, disclosure and other handling of information as
-        described in our <Link href="/privacy">Privacy Policy</Link> and any
-        additional terms, rules and conditions of participation issued by Flow
-        State from time to time.
+        provided by Adesia. The products and protocols (the “Services”) shall
+        include, but shall not necessarily be limited to Streaming Quadratic
+        Funding, the Flow State website (http://flowstate.network/), and other
+        partnered products denoted with Flow State’s brandmark. By using or
+        otherwise accessing the Services, or clicking to accept or agree to
+        these Terms where that option is made available, you accept and agree to
+        these Terms, consent to the collection, use, disclosure and other
+        handling of information as described in our{" "}
+        <Link href="/privacy">Privacy Policy</Link> and any additional terms,
+        rules and conditions of participation issued by Adesia from time to
+        time.
       </p>
       <i>Modifications of Terms of Use</i>
       <p className="mt-1">
-        Flow State reserves the right, at its sole discretion, to modify or
-        replace the Terms of Use at any time. The most current version of these
-        Terms will be posted on our Site. You shall be responsible for reviewing
-        and becoming familiar with any such modifications. Use of the Services
-        by you after any modification to the Terms constitutes your acceptance
-        of the Terms of Use as modified.
+        Adesia reserves the right, at its sole discretion, to modify or replace
+        the Terms of Use at any time. The most current version of these Terms
+        will be posted on our Site. You shall be responsible for reviewing and
+        becoming familiar with any such modifications. Use of the Services by
+        you after any modification to the Terms constitutes your acceptance of
+        the Terms of Use as modified.
       </p>
       <i>Eligibility</i>
       <p className="mt-1">
@@ -200,19 +200,18 @@ export default function Terms() {
         transactions you initiate or receive and, if so, to report and/or remit
         the correct tax to the appropriate tax authority.
       </p>
-      <p className="fs-5">Role of Flow State</p>
+      <p className="fs-5">Role of Adesia</p>
       <p>
-        Flow State is not involved in the transactions between users, and has no
+        Adesia is not involved in the transactions between users, and has no
         control over the quality, safety, or legality of tasks or consideration
         for tasks, the ability of users to perform tasks to others'
-        satisfaction, or the ability of users to pay for tasks. Flow State will
-        not have any liability or obligations under or related to Service
-        Contracts for any acts or omissions by you or other Users. Flow State
-        has no control over users or the services offered or rendered by users
-        and Flow State makes no representations as to the reliability,
-        capability, or qualifications of any user or the quality, security, or
-        legality of any services, and Flow State disclaims any and all liability
-        relating thereto.
+        satisfaction, or the ability of users to pay for tasks. Adesia will not
+        have any liability or obligations under or related to Service Contracts
+        for any acts or omissions by you or other Users. Adesia has no control
+        over users or the services offered or rendered by users and Adesia makes
+        no representations as to the reliability, capability, or qualifications
+        of any user or the quality, security, or legality of any services, and
+        Adesia disclaims any and all liability relating thereto.
       </p>
       <p className="fs-5">Flow State Streaming Grants</p>
       <p>
@@ -255,13 +254,13 @@ export default function Terms() {
         available" basis, without warranties of any kind, either express or
         implied, including, without limitation, implied warranties of
         merchantability, fitness for a particular purpose or non-infringement.
-        You release Flow State from all liability for content you acquired or
-        failed to acquire through the Services.
+        You release Adesia from all liability for content you acquired or failed
+        to acquire through the Services.
       </p>
       <p className="fs-5">Indemnity</p>
       <p>
         You agree, to the fullest extent permitted by applicable law, to release
-        and to indemnify, defend, and hold harmless Flow State and its parents,
+        and to indemnify, defend, and hold harmless Adesia and its parents,
         subsidiaries, affiliates, and agencies, as well as the officers,
         directors, employees, members, shareholders, and representatives of any
         of the foregoing entities, from and against any and all losses,
@@ -272,10 +271,10 @@ export default function Terms() {
         rights, defamation, invasion of privacy, confidentiality, intellectual
         property rights or other property rights, (d) your User Generated
         Content, (e) any misrepresentation by you and (f) any disputes or issues
-        between you and any third party. Flow State reserves the right, at its
-        own expense, to assume exclusive defense and control of any matter
-        otherwise subject to indemnification by you and, in such case, you agree
-        to cooperate with Flow State in the defense of such matter.
+        between you and any third party. Adesia reserves the right, at its own
+        expense, to assume exclusive defense and control of any matter otherwise
+        subject to indemnification by you and, in such case, you agree to
+        cooperate with Adesia in the defense of such matter.
       </p>
       <p className="fs-5">Limitation on Liability</p>
       <p>
@@ -285,7 +284,7 @@ export default function Terms() {
         may be intercepted or later acquired by unauthorized parties. You
         acknowledge and agree that your use of the Services is at your own risk.
         Recognizing such, you understand and agree that, to the fullest extent
-        permitted by applicable law, neither Flow State nor its parents,
+        permitted by applicable law, neither Adesia nor its parents,
         subsidiaries, affiliates and agencies, as well as the officers,
         directors, employees, shareholders or representatives of any of the
         foregoing entities, or its suppliers or licensors will be liable to you
@@ -294,8 +293,8 @@ export default function Terms() {
         damages for loss of profits, goodwill, use, data or other tangible or
         intangible losses or any other damages based on contract, tort
         (including, in jurisdictions where permitted, negligence and gross
-        negligence), strict liability or any other theory (even if Flow State
-        had been advised of the possibility of such damages), resulting from the
+        negligence), strict liability or any other theory (even if Adesia had
+        been advised of the possibility of such damages), resulting from the
         Services; the use or the inability to use the Services; unauthorized
         access to or alteration of your transmissions or data; statements or
         conduct of any third party on the Services; any actions we take or fail
@@ -321,8 +320,8 @@ export default function Terms() {
         (including but not limited to all information, software, text, displays,
         images, video, and audio, and the design, selection, and arrangement
         thereof) may be owned by us, our third-party licensors, or other
-        providers of such material and are protected by United States and
-        international copyright, trademark, patent, trade secret, and other
+        providers of such material and are protected by Italian, European Union,
+        and international copyright, trademark, patent, trade secret, and other
         intellectual property or proprietary rights laws
       </p>
       <p>
@@ -341,8 +340,8 @@ export default function Terms() {
         Terms of Service, your right to use the Services will stop immediately.
         No right, title, or interest in or to the Services or any content on the
         Services is transferred to you, and all rights not expressly granted are
-        reserved by Flow State. Any use of the Services not expressly permitted
-        by these Terms of Service is a breach of these Terms of Service and may
+        reserved by Adesia. Any use of the Services not expressly permitted by
+        these Terms of Service is a breach of these Terms of Service and may
         violate copyright, trademark, and other laws.
       </p>
       <p>
@@ -383,14 +382,14 @@ export default function Terms() {
       <p className="mt-1">
         If you believe that any content made available on or through the
         Services infringes a copyright that you own or control, you may report
-        it to us by email at info@flowstate.network. Your report should: (a)
-        identify the copyrighted work you believe has been infringed; (b)
-        identify the allegedly infringing material and provide information
-        reasonably sufficient to allow us to locate it on the Services; (c)
-        provide your contact information, including your name and email address;
-        and (d) include a statement that you have a good-faith belief that the
-        use of the material is not authorized by the copyright owner, its agent,
-        or the law.
+        it to us by email at info@adesia.it. Your report should: (a) identify
+        the copyrighted work you believe has been infringed; (b) identify the
+        allegedly infringing material and provide information reasonably
+        sufficient to allow us to locate it on the Services; (c) provide your
+        contact information, including your name and email address; and (d)
+        include a statement that you have a good-faith belief that the use of
+        the material is not authorized by the copyright owner, its agent, or the
+        law.
       </p>
       <p>
         We will review reports submitted under this section and, where we
@@ -401,9 +400,9 @@ export default function Terms() {
         Services suspended or terminated.
       </p>
       <p>
-        Without limiting the foregoing, you acknowledge and agree that Flow
-        State may remove or disable access to any content provided by users on
-        or through the Services at its sole discretion, with or without notice.
+        Without limiting the foregoing, you acknowledge and agree that Adesia
+        may remove or disable access to any content provided by users on or
+        through the Services at its sole discretion, with or without notice.
       </p>
       <i>Third-Party Resources and Promotions</i>
       <p className="mt-1">
@@ -427,8 +426,10 @@ export default function Terms() {
       </p>
       <p className="mb-5">
         Governing Law These Terms of Use shall be governed by and construed in
-        accordance with the laws of the State of Colorado, without giving effect
-        to any principles of conflicts of law.
+        accordance with the laws of Italy, without giving effect to any
+        principles of conflicts of law. If you are a consumer, this does not
+        deprive you of the mandatory protections of the law of the country where
+        you live.
       </p>
     </Stack>
   );
